@@ -3,6 +3,15 @@
 Claude Code / Cursor / Codex 등 AI 코딩 에이전트와 함께 쓰기 좋은
 2026년 기준 최신 폴더 구조 + 설정 파일 모음입니다.
 
+## 빠른 시작
+
+```bash
+bash setup.sh
+```
+이 한 줄로 Biome, Ponytail이 설치되고, Claude Code가 있으면 추천 플러그인 스택까지
+자동으로 설치를 시도합니다. 각 도구가 뭘 하는지, 언제 켜고 꺼야 하는지는
+`SETUP-GUIDE.md`에 정리해뒀습니다.
+
 ## 포함된 것
 
 | 파일/폴더 | 역할 |
@@ -37,34 +46,40 @@ Claude Code / Cursor / Codex 등 AI 코딩 에이전트와 함께 쓰기 좋은
 └── src/                     ← 실제 애플리케이션 코드
 ```
 
-## 다음 단계: 실용적인 도구 설치
+## 이미 포함/설치되는 도구
 
-이 템플릿 자체는 구조와 설정 파일만 포함합니다.
-아래 도구들은 각자 공식 저장소에서 직접 설치하세요 (제3자 코드라 여기 미리 넣지 않았습니다).
-
-### 1. Biome (린트+포맷 통합, 이미 설정됨)
+### 1. Biome (린트+포맷 통합, 설정 완료)
 ```bash
 pnpm install
 pnpm lint
 ```
 
-### 2. Oxlint (린트 속도가 병목일 때 추가)
+### 2. Ponytail v4.8.4 (AI 코드 미니멀리즘, package.json에 등록됨)
+- `.claude/skills/` — Ponytail 공식 스킬 원본 그대로 포함 (ponytail, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help, ponytail-review)
+- `.claude/ponytail-AGENTS.md` — 공식 규칙 전문
+- `.claude/PONYTAIL-LICENSE` — MIT 라이선스 원문 (저작자: Dietrich Gebert)
+- 실행하려면:
+```bash
+pnpm install   # package.json의 @dietrichgebert/ponytail가 함께 설치됨
+```
+- Claude Code에서 추가로 플러그인 마켓플레이스 방식도 지원합니다:
+```bash
+claude plugin marketplace add DietrichGebert/ponytail
+claude plugin install ponytail@ponytail
+```
+- 공식 저장소: https://github.com/DietrichGebert/ponytail (최신 버전/변경사항은 여기서 확인)
+
+## 필요시 직접 추가할 도구
+
+### Oxlint (린트 속도가 병목일 때)
 ```bash
 npm install -D oxlint
 npx oxlint
 ```
 
-### 3. Ponytail (AI 에이전트 코드 미니멀리즘 스킬)
-Claude Code 기준:
-```bash
-claude plugin marketplace add DietrichGebert/ponytail
-claude plugin install ponytail@ponytail
-```
-Codex/Copilot CLI 등도 지원합니다. 설치 전 반드시 공식 저장소
-(https://github.com/DietrichGebert/ponytail) 에서 최신 설치법과 소스를 직접 확인하세요.
-
-### 4. Supermemory 계열 (세션 간 컨텍스트 유지)
-공식 저장소에서 설치 방법 확인 후 진행하세요. Claude Code, Codex, Gemini 등과 호환됩니다.
+### Supermemory 계열 (세션 간 컨텍스트 유지)
+용량이 크고(SQLite+임베딩 기반) 프로젝트마다 설정이 달라서 여기 미리 넣지 않았습니다.
+공식 저장소에서 설치 방법 확인 후 진행하세요.
 
 ## 사용 팁
 

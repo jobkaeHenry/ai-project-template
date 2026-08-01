@@ -43,8 +43,10 @@ pnpm test
 - API 키, 시크릿은 절대 코드에 하드코딩 금지 — `.env`만 사용, `.env`는 `.gitignore`에 포함
 - 의존성 추가 전 반드시 필요성 검토 (아래 "코드 미니멀리즘 원칙" 참고)
 
-## 코드 미니멀리즘 원칙 (Ponytail 스타일)
-코드를 작성하기 전에 이 순서로 자문할 것:
+## 코드 미니멀리즘 원칙 (Ponytail)
+이 프로젝트는 Ponytail(MIT License, https://github.com/DietrichGebert/ponytail)이
+실제로 설치되어 있습니다. 상세 규칙은 `.claude/ponytail-AGENTS.md`와
+`.claude/skills/ponytail/` 폴더를 참고하세요. 요약하면 코드를 짜기 전에:
 1. 이 기능이 정말 필요한가?
 2. 표준 라이브러리로 이미 해결되는가?
 3. 브라우저/플랫폼 네이티브 기능으로 되는가?
